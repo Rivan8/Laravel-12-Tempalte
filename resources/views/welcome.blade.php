@@ -64,7 +64,7 @@
 </head>
 
 <body class="antialiased text-slate-800" x-data="{ mobileMenuOpen: false, scrolled: false }" @scroll.window="scrolled = (window.pageYOffset > 20)">
-
+    <x-page-loader />
     <header class="fixed w-full top-0 z-50 transition-all duration-300 border-b bg-white/90 py-5 border-transparent"
         :class="scrolled ? '!bg-white !shadow-md !py-3 !border-orange-100' : 'bg-white/90 py-5 border-transparent'"
         style="backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">

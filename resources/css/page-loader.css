@@ -1,0 +1,56 @@
+.verse-loader:not([hidden]) {
+    @apply fixed inset-0 z-[3000] grid place-items-center overflow-auto bg-stone-950/40 p-4 [backdrop-filter:blur(10px)];
+}
+.verse-loader__card {
+    @apply box-border flex w-full max-w-sm flex-col items-center rounded-3xl border border-solid border-orange-100 bg-orange-50 px-6 py-8 text-center shadow-xl;
+}
+.verse-loader__brand {
+    @apply relative mb-5 grid h-24 w-24 place-items-center;
+}
+.verse-loader__brand::before {
+    content: '';
+    @apply absolute inset-0 rounded-full border-4 border-solid border-orange-200 border-r-orange-500 border-t-orange-700;
+    animation: verse-logo-orbit 1s linear infinite;
+}
+@keyframes verse-logo-orbit {
+    to { transform: rotate(360deg); }
+}
+.verse-loader__logo {
+    @apply h-16 w-16 object-contain;
+    animation: verse-logo-float 1.2s ease-in-out infinite;
+}
+@keyframes verse-logo-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+.verse-loader__book {
+    @apply relative inline-block h-5 w-8 shrink-0;
+    perspective: 140px;
+}
+.verse-loader__book::before, .verse-loader__book::after, .verse-loader__book span {
+    content: '';
+    @apply absolute top-0 h-full w-1/2 border-0 border-b-2 border-solid border-orange-800;
+}
+.verse-loader__book::before {
+    @apply left-0 rounded-l-md bg-orange-200;
+    transform: skewY(9deg);
+}
+.verse-loader__book::after {
+    @apply right-0 rounded-r-md bg-orange-300;
+    transform: skewY(-9deg);
+}
+.verse-loader__book span {
+    @apply left-1/2 z-10 origin-left rounded-r-md bg-amber-100;
+    animation: verse-page-turn 1.1s ease-in-out infinite;
+}
+@keyframes verse-page-turn {
+    0%, 15% { transform: skewY(-9deg) rotateY(0); }
+    85%, 100% { transform: skewY(-9deg) rotateY(-180deg); }
+}
+.verse-loader figure { @apply m-0; }
+.verse-loader blockquote { @apply m-0 border-0 p-0 font-serif text-xl font-medium leading-relaxed text-stone-900; }
+.verse-loader figcaption { @apply mt-3 text-sm font-semibold text-orange-800; }
+.verse-loader__status { @apply mt-5 inline-flex items-center gap-2 font-sans text-xs text-stone-600; }
+@media (prefers-reduced-motion: reduce) {
+    .verse-loader__brand::before, .verse-loader__logo, .verse-loader__book span { animation: none; }
+}

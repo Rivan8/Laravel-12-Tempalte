@@ -97,7 +97,7 @@
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div><h4 class="mb-1 page-title">Laporan Status Kelas Peserta</h4><p class="text-xs text-secondary mb-0">Pantau status peserta pada setiap kelas.</p></div>
             <div class="d-flex gap-2">
-                <a class="btn btn-outline-danger mb-0" href="{{ route('admin.reports.class-status.pdf', request()->query()) }}"><i class="fas fa-file-pdf me-2"></i>Export PDF</a>
+                <a class="btn btn-outline-danger mb-0" href="{{ route('admin.reports.class-status.pdf', request()->query()) }}" download><i class="fas fa-file-pdf me-2"></i>Export PDF</a>
                 <button type="button" class="btn btn-outline-secondary mb-0" onclick="window.print()"><i class="fas fa-print me-2"></i>Print</button>
             </div>
         </div>

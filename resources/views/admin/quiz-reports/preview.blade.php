@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="id">
 <head>
+    <x-website-presence />
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Hasil Quiz - {{ $participant->nama_lengkap ?? $participant->name }}</title>
@@ -14,6 +15,7 @@
     </style>
 </head>
 <body>
+    <x-page-loader />
 <div class="container py-4" style="max-width: 900px;">
     <div class="card bg-gradient-dark mb-4"><div class="card-body p-4 text-white">
         <p class="text-white text-sm mb-2 opacity-8">Equip Discipleship</p>
@@ -36,7 +38,7 @@
         @endforeach
     </div></div>
 
-    <div class="text-center mt-4"><a href="{{ route('quiz-results.download', $attempt->share_token) }}" class="btn btn-danger"><i class="fas fa-file-pdf me-2"></i>Download Hasil PDF</a></div>
+    <div class="text-center mt-4"><a href="{{ route('quiz-results.download', $attempt->share_token) }}" download class="btn btn-danger"><i class="fas fa-file-pdf me-2"></i>Download Hasil PDF</a></div>
 </div>
 </body>
 </html>

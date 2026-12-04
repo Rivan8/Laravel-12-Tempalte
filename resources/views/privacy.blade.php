@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+    <x-website-presence />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kebijakan Privasi - MyESC Learning Center</title>
@@ -14,7 +15,7 @@
     </style>
 </head>
 <body>
-
+    <x-page-loader />
     <h1>Kebijakan Privasi (Privacy Policy)</h1>
     <p><strong>Terakhir diperbarui:</strong> 02 April 2026</p>
 

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
+    <x-website-presence />
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -146,6 +147,7 @@
     </style>
 </head>
 <body>
+    <x-page-loader />
 <div class="auth-wrapper">
 
     {{-- ─── KIRI: Branding Panel ─── --}}

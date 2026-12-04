@@ -21,7 +21,7 @@
                             </div>
                             <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
                                 @if($selectedBatch && count($reports) > 0)
-                                <a href="{{ route('admin.reports.pdf', ['kelas_id' => $selectedKelas->id, 'batch_id' => $selectedBatch->id]) }}"
+                                <a href="{{ route('admin.reports.pdf', ['kelas_id' => $selectedKelas->id, 'batch_id' => $selectedBatch->id]) }}" download
                                    class="btn btn-white btn-sm mb-0 d-inline-flex align-items-center" id="btn-download-pdf">
                                     <i class="fas fa-file-pdf me-2 text-danger"></i>
                                     <span>Download PDF</span>

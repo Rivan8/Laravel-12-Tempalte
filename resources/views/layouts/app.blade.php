@@ -3,20 +3,13 @@
 
 <head>
     @include('component.head')
+    <x-website-presence />
     <title>@yield('title', 'Elshaddai LMS')</title>
     @stack('styles')
 </head>
 
 <body class="g-sidenav-show bg-gray-100">
-    <div class="page-loading-overlay" id="pageLoadingOverlay" style="display: none;" aria-live="polite" aria-label="Memuat halaman">
-        <div class="page-loading-card">
-            <div class="page-loading-logo-wrap">
-                <span class="page-loading-ring"></span>
-                <img src="{{ asset('img/logoEquip_trans.png') }}" alt="Equip Discipleship" class="page-loading-logo">
-            </div>
-            <span class="page-loading-text">Memuat...</span>
-        </div>
-    </div>
+    <x-page-loader />
     @include('component.sidebar')
 
     <main class="main-content position-relative max-height-vh-100 h-100 mt-1 border-radius-lg ">
@@ -200,47 +193,6 @@
                 desktopNavbarSidenav.click();
             });
         }
-    </script>
-    <script>
-        (function () {
-            const pageLoadingOverlay = document.getElementById('pageLoadingOverlay');
-            let isNavigating = false;
-
-            if (!pageLoadingOverlay) return;
-
-            const showPageLoader = function () {
-                if (isNavigating) return;
-                isNavigating = true;
-                pageLoadingOverlay.style.display = 'flex';
-                pageLoadingOverlay.classList.add('is-visible');
-            };
-
-            document.addEventListener('click', function (event) {
-                const link = event.target.closest('a');
-
-                if (!link || event.defaultPrevented || event.button !== 0) return;
-                if (link.target === '_blank' || link.hasAttribute('download')) return;
-                if (link.getAttribute('href')?.startsWith('#')) return;
-                if (link.getAttribute('href')?.startsWith('javascript:')) return;
-
-                const destination = new URL(link.href, window.location.href);
-                if (destination.origin !== window.location.origin) return;
-                if (destination.href === window.location.href) return;
-
-                showPageLoader();
-            });
-
-            document.addEventListener('submit', function (event) {
-                if (event.defaultPrevented) return;
-                showPageLoader();
-            });
-
-            window.addEventListener('pageshow', function () {
-                isNavigating = false;
-                pageLoadingOverlay.classList.remove('is-visible');
-                pageLoadingOverlay.style.display = 'none';
-            });
-        })();
     </script>
 </body>
 

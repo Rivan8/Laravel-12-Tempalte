@@ -11,7 +11,7 @@
                 <p class="text-sm text-secondary mb-0">Ringkasan kelas dan progress belajar peserta.</p>
             </div>
             @if($selectedParticipant)
-                <a class="btn btn-outline-danger mb-0" href="{{ route('admin.reports.participant-detail.pdf', request()->query()) }}">
+                <a class="btn btn-outline-danger mb-0" href="{{ route('admin.reports.participant-detail.pdf', request()->query()) }}" download>
                     <i class="fas fa-file-pdf me-2"></i>Export PDF
                 </a>
             @endif
