@@ -145,7 +145,7 @@
               <i class="fas fa-chart-bar {{ request()->routeIs('admin.reports.*') ? 'text-white' : 'text-dark' }}"></i>
             </div>
             <span class="nav-link-text ms-1">Laporan</span>
-            <i class="fas fa-chevron-down ms-auto me-3 text-xs"></i>
+
           </a>
         </li>
         <div class="collapse {{ request()->routeIs('admin.reports.*') ? 'show' : '' }}" id="laporan-submenu">
@@ -156,12 +156,12 @@
           </li>
           <li class="nav-item ms-4">
             <a class="nav-link py-2 {{ request()->routeIs('admin.reports.participant-detail') ? 'active' : '' }}" href="{{ route('admin.reports.participant-detail') }}">
-              <span class="nav-link-text ms-1">Laporan Peserta Detail</span>
+              <span class="nav-link-text ms-1">Detail Peserta</span>
             </a>
           </li>
           <li class="nav-item ms-4">
             <a class="nav-link py-2 {{ request()->routeIs('admin.reports.class-status') ? 'active' : '' }}" href="{{ route('admin.reports.class-status') }}">
-              <span class="nav-link-text ms-1">Laporan Status Kelas Peserta</span>
+              <span class="nav-link-text ms-1"> Status Kelas Peserta</span>
             </a>
           </li>
         </div>

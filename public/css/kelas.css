@@ -247,3 +247,132 @@
 .btn-enter-class:hover {
     opacity: 0.9;
 }
+
+@media (max-width: 767.98px) {
+    .kelas-page {
+        padding: 0.75rem !important;
+        background: #f8fafc;
+    }
+
+    .kelas-page .class-list-container {
+        padding-top: 0;
+    }
+
+    .kelas-page .class-header {
+        align-items: stretch;
+        gap: 0.85rem;
+        margin-bottom: 1rem;
+    }
+
+    .kelas-page .class-header h2 {
+        font-size: 1.25rem;
+        line-height: 1.3;
+    }
+
+    .kelas-page .class-header p {
+        font-size: 0.72rem !important;
+        line-height: 1.45;
+    }
+
+    .kelas-page .class-search {
+        width: 100%;
+        gap: 0.4rem;
+    }
+
+    .kelas-page .class-search input {
+        min-width: 0;
+        width: 100%;
+        height: 38px;
+        padding: 0.45rem 0.7rem;
+        font-size: 0.75rem;
+    }
+
+    .kelas-page .class-search button {
+        flex-shrink: 0;
+        height: 38px;
+        padding: 0.4rem 0.8rem;
+        font-size: 0.7rem;
+    }
+
+    .kelas-page .class-filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        margin: 0 -0.75rem 1rem;
+        padding: 0.15rem 0.75rem 0.45rem;
+        scrollbar-width: none;
+    }
+
+    .kelas-page .class-filters::-webkit-scrollbar {
+        display: none;
+    }
+
+    .kelas-page .filter-btn {
+        flex: 0 0 auto;
+        padding: 0.4rem 0.65rem;
+        font-size: 0.62rem;
+        white-space: nowrap;
+    }
+
+    .kelas-page .class-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.7rem;
+    }
+
+    .kelas-page .class-card {
+        border-radius: 0.8rem;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    }
+
+    .kelas-page .class-image {
+        height: 105px !important;
+    }
+
+    .kelas-page .class-info {
+        padding: 0.7rem;
+    }
+
+    .kelas-page .class-info .badge {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        padding: 0.3rem 0.45rem !important;
+        margin-bottom: 0.35rem !important;
+        font-size: 0.52rem !important;
+    }
+
+    .kelas-page .class-info h4 {
+        min-height: 2.7em;
+        margin-top: 0.15rem !important;
+        margin-bottom: 0.35rem !important;
+        font-size: 0.78rem !important;
+        line-height: 1.35;
+    }
+
+    .kelas-page .class-info > p.text-secondary {
+        height: 2.7em !important;
+        margin-bottom: 0.65rem !important;
+        font-size: 0.64rem !important;
+        line-height: 1.35;
+    }
+
+    .kelas-page .class-progress {
+        margin-bottom: 0.7rem;
+    }
+
+    .kelas-page .class-progress .text-xs {
+        font-size: 0.58rem !important;
+    }
+
+    .kelas-page .class-progress .progress-bar {
+        height: 5px;
+        margin-bottom: 0.3rem;
+    }
+
+    .kelas-page .class-info > .btn {
+        padding: 0.45rem 0.3rem !important;
+        font-size: 0.61rem;
+        line-height: 1.2;
+        white-space: normal;
+    }
+}

@@ -7,7 +7,7 @@
 @endpush
 
 @section('content')
-<div class="container-fluid py-4">
+<div class="container-fluid py-4 kelas-page">
     <div class="class-list-container">
         <div class="class-header">
             <div>
@@ -51,7 +51,7 @@
                         @php
                             $catStr = strtolower($kelas->kategori);
                             $badgeColor = 'bg-gradient-dark'; // default
-                            
+
                             if(str_contains($catStr, 'new') || str_contains($catStr, 'foundation')) { $badgeColor = 'bg-gradient-success'; }
                             elseif(str_contains($catStr, 'grow') || str_contains($catStr, 'spiritual') || str_contains($catStr, 'grade')) { $badgeColor = 'bg-gradient-warning'; }
                             elseif(str_contains($catStr, 'plant')) { $badgeColor = 'bg-gradient-info'; }
@@ -68,13 +68,8 @@
                             <i class="fas fa-tag me-1 opacity-8"></i> {{ mb_strtoupper($kelas->kategori) }}
                         </span>
                         <h4 class="mt-1 font-weight-bolder text-dark mb-2" style="font-size: 1.15rem;">{{ $kelas->nama_kelas }}</h4>
-                        <!-- Deskripsi batas maksimal 2 baris agar rapi -->
-                        <p class="text-secondary text-sm mb-3" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; height: 42px;">
-                            {{ $kelas->deskripsi }}
-                        </p>
-                        
                         @auth
-                            @php 
+                            @php
                                 $progress = auth()->user()->classProgress($kelas->id);
                                 $progressColor = $progress == 100 ? 'bg-gradient-success' : 'bg-gradient-primary';
                             @endphp
@@ -85,8 +80,8 @@
                                 <span class="text-xs font-weight-bold {{ $progress == 100 ? 'text-success' : 'text-primary' }}">{{ $progress }}% Target Selesai</span>
                             </div>
                         @endauth
-                        
-                        <a href="{{ route('kelas.show', $kelas->id) }}" class="btn bg-gradient-primary w-100 font-weight-bold text-white shadow-sm" style="display: block; text-align: center; text-decoration: none;">Cek Informasi Modul</a>
+
+                        <a href="{{ route('kelas.show', $kelas->id) }}" class="btn bg-gradient-primary w-100 font-weight-bold text-white shadow-sm" style="display: block; text-align: center; text-decoration: none;">Cek Informasi Kelas</a>
                     </div>
                 </div>
                 @endforeach
@@ -129,7 +124,7 @@
             // Penyesuaian Query Selector karena tag judul sekarang adalah h4
             const titleElement = card.querySelector('h4');
             const title = titleElement ? titleElement.textContent.toLowerCase() : '';
-            
+
             const descElement = card.querySelector('.class-info p');
             const description = descElement ? descElement.textContent.toLowerCase() : '';
 

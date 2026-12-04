@@ -3,12 +3,12 @@
 @section('title', 'Detail Kelas: ' . $kelas->nama_kelas)
 
 @section('content')
-    <div class="container-fluid py-4">
-        <div class="row">
+    <div class="container-fluid py-4 kelas-detail-page">
+        <div class="row kelas-detail-layout">
             <!-- Main Content -->
-            <div class="col-lg-8 mb-4">
-                <div class="card shadow-lg">
-                    <div class="card-header p-0 mx-3 mt-3 position-relative z-index-1">
+            <div class="col-lg-8 mb-4 kelas-detail-main-column">
+                <div class="card shadow-lg kelas-detail-main-card">
+                    <div class="card-header p-0 mx-3 mt-3 position-relative z-index-1 kelas-detail-cover">
                         <a href="javascript:;" class="d-block">
                             @if($kelas->gambar)
                                 <img src="{{ asset($kelas->gambar) }}" class="img-fluid border-radius-lg shadow">
@@ -20,7 +20,7 @@
                             @endif
                         </a>
                     </div>
-                    <div class="card-body pt-4">
+                    <div class="card-body pt-4 kelas-detail-content">
                         <span
                             class="text-gradient text-primary text-uppercase text-xs font-weight-bold my-2">{{ $kelas->kategori }}</span>
                         <h3 class="font-weight-bolder mb-3">{{ $kelas->nama_kelas }}</h3>
@@ -42,8 +42,8 @@
             </div>
 
             <!-- Sidebar Detail -->
-            <div class="col-lg-4">
-                <div class="card shadow-sm sticky-top" style="top: 20px;">
+            <div class="col-lg-4 kelas-detail-action-column">
+                <div class="card shadow-sm sticky-top kelas-detail-action-card" style="top: 20px;">
                     <div class="card-body p-4 text-center">
                         <h5 class="mb-3">Mulai Perjalanan Anda Sekarang Juga</h5>
                         <p class="text-sm text-secondary mb-4">Daftarkan diri Anda pada kelas ini untuk mengakses seluruh
@@ -107,7 +107,7 @@
                             <div class="alert alert-success text-white font-weight-bold" role="alert">
                                 <i class="fas fa-check-circle me-2"></i> Anda Sudah Terdaftar
                             </div>
-                            
+
                             @if(isset($belumBuka) && $belumBuka)
                                 <button class="btn bg-gradient-secondary btn-lg w-100 mb-0 shadow disabled">
                                     <i class="fas fa-lock me-2"></i> Belum Bisa Diakses
@@ -126,7 +126,7 @@
                         @php
                             $materiFields = ['handbook', 'tools', 'slide'];
                             for($i=4; $i<=12; $i++) { $materiFields[] = 'file_'.$i; }
-                            
+
                             $materiToDisplay = [];
                             foreach($materiFields as $index => $mField) {
                                 if($kelas->$mField) {

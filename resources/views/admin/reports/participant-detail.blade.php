@@ -1,8 +1,8 @@
 <x-app-layout>
     @section('title', 'Laporan Peserta Detail')
-
-    <style>
-    </style>
+    @push('styles')
+        @vite('resources/js/participant-picker.js')
+    @endpush
 
     <div class="container-fluid py-4 participant-detail-report">
         <div class="d-flex justify-content-between align-items-center mb-4">
@@ -20,14 +20,37 @@
         <div class="card shadow-sm mb-4">
             <div class="card-body">
                 <form method="GET" action="{{ route('admin.reports.participant-detail') }}" class="row align-items-end g-3">
-                    <div class="col-md-4">
-                        <label class="form-label text-sm font-weight-bold" for="user_id">Pilih Peserta</label>
-                        <select class="form-select" name="user_id" id="user_id" onchange="this.form.submit()">
+                    <div class="col-md-4" x-data="participantPicker" x-init="$nextTick(() => loadParticipants())">
+                        <label class="form-label text-sm font-weight-bold" id="participant-label" for="participant-select"
+                            :for="'participant-search'">Pilih Peserta</label>
+                        <select class="form-select" id="participant-select" name="user_id" x-ref="select" :hidden="true">
                             <option value="">Pilih peserta</option>
                             @foreach($participants as $participant)
-                                <option value="{{ $participant->id }}" @selected($selectedParticipant?->id === $participant->id)>{{ $participant->nama_lengkap }}</option>
+                                <option value="{{ $participant->id }}" @selected($selectedParticipant?->is($participant))>{{ $participant->nama_lengkap }}</option>
                             @endforeach
                         </select>
+                        <div class="participant-picker" hidden :hidden="false" @click.outside="close()">
+                            <input class="form-control" id="participant-search" x-ref="search"
+                                role="combobox" aria-autocomplete="list" aria-controls="participant-options"
+                                :aria-expanded="open.toString()" :aria-activedescendant="open && active >= 0 ? 'participant-option-' + active : null"
+                                placeholder="Ketik atau pilih nama peserta" autocomplete="off" value="{{ $selectedParticipant?->nama_lengkap }}"
+                                @focus="open = true" @click="open = true" @blur="close()" @input="search($el)"
+                                @keydown.down.prevent="move(1)" @keydown.up.prevent="move(-1)" @keydown.escape="close()"
+                                @keydown.enter="if (open && active >= 0) { $event.preventDefault(); choose(matches[active]) }">
+                            <div class="participant-picker__panel" hidden :hidden="!open">
+                                <div role="listbox" id="participant-options" aria-labelledby="participant-label">
+                                    <template x-for="(person, index) in matches" :key="person.id">
+                                        <div role="option" class="participant-picker__option" :id="'participant-option-' + index"
+                                            :aria-selected="(index === active).toString()" @mousedown.prevent @click="choose(person)">
+                                            <span aria-hidden="true" class="participant-picker__initial" x-text="person.name.trim().charAt(0).toUpperCase()"></span>
+                                            <span class="participant-picker__name" x-text="person.name"></span>
+                                            <span class="participant-picker__id" x-text="'ID ' + person.id"></span>
+                                        </div>
+                                    </template>
+                                </div>
+                                <p role="status" class="text-sm text-secondary px-3 py-2 mb-0" :hidden="matches.length > 0">Peserta tidak ditemukan.</p>
+                            </div>
+                        </div>
                     </div>
                     <div class="col-md-4">
                         <label class="form-label text-sm font-weight-bold" for="kelas_id">Pilih Kelas</label>

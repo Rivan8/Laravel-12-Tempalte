@@ -3,15 +3,15 @@
 @section('title', 'Belajar: ' . $kelas->nama_kelas)
 
 @section('content')
-<div class="container-fluid py-4">
+<div class="container-fluid py-4 belajar-page">
     <div class="row">
         <!-- Video Player Section -->
-        <div class="col-lg-8 col-md-12 mb-4">
-            <div class="card shadow-lg h-100">
-                <div class="card-header pb-0">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h4 class="font-weight-bolder mb-0">{{ $kelas->nama_kelas }}</h4>
-                        <div class="d-flex align-items-center gap-2 flex-wrap justify-content-end">
+        <div class="col-lg-8 col-md-12 mb-4 video-column">
+            <div class="card shadow-lg h-100 video-card">
+                <div class="card-header pb-0 video-card-header">
+                    <div class="d-flex justify-content-between align-items-center mb-3 video-card-heading">
+                        <h4 class="font-weight-bolder mb-0 video-page-title">{{ $kelas->nama_kelas }}</h4>
+                        <div class="d-flex align-items-center gap-2 flex-wrap justify-content-end video-meta">
                             <span class="badge bg-gradient-success">{{ $activeSesi ? 'Sesi ' . $activeSesi->urutan : 'Belum tersedia' }}</span>
                             @if($activeSesi && $activeSesi->tanggal_pelaksanaan)
                                 <span class="text-xs text-primary fw-semibold">
@@ -21,9 +21,9 @@
                         </div>
                     </div>
                 </div>
-                <div class="card-body">
+                <div class="card-body video-card-body">
                     <!-- 16:9 aspect ratio container -->
-                    <div class="ratio ratio-16x9 bg-dark border-radius-lg shadow-sm overflow-hidden mb-4" style="position: relative; padding-bottom: 56.25%; height: 0;">
+                    <div class="ratio ratio-16x9 bg-dark border-radius-lg shadow-sm overflow-hidden mb-4 video-player-shell" style="position: relative; padding-bottom: 56.25%; height: 0;">
                         @if($activeMateri)
                             <!-- YouTube Player API Container -->
                             <div id="youtube-player" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" class="border-radius-lg"></div>
@@ -37,9 +37,10 @@
                         @endif
                     </div>
 
-                    <h5>{{ $activeMateri ? $activeMateri->judul : 'Sesi Belum Dijadwalkan' }}</h5>
+                    <div class="material-summary">
+                        <h5 class="material-title">{{ $activeMateri ? $activeMateri->judul : 'Sesi Belum Dijadwalkan' }}</h5>
                     @if($activeMateri && $activeMateri->pembicara)
-                    <div class="d-flex align-items-center mb-2">
+                    <div class="d-flex align-items-center mb-2 speaker-row">
                         <div class="icon icon-shape icon-xs bg-gradient-primary shadow text-center border-radius-sm d-flex align-items-center justify-content-center me-2">
                             <i class="fas fa-user-tie text-white" style="font-size: 0.6rem;"></i>
                         </div>
@@ -50,21 +51,22 @@
                     <p class="text-sm text-secondary">
                         {{ $activeMateri ? $activeMateri->deskripsi : 'Deksripsi dan penjabaran sesi kurikulum belum tersedia untuk saat ini.' }}
                     </p>
+                    </div>
                 </div>
             </div>
         </div>
 
         <!-- Sidebar Playlist / Silabus -->
         <div class="col-lg-4 col-md-12">
-            <div class="card shadow-sm h-100">
-                <div class="card-header pb-0 border-bottom">
+            <div class="card shadow-sm h-100 playlist-card">
+                <div class="card-header pb-0 border-bottom playlist-header">
                     <h6 class="mb-3">Silabus & Materi Kelas</h6>
                 </div>
                 <div class="card-body p-0">
                     <ul class="list-group list-group-flush" style="max-height: 500px; overflow-y: auto;">
                         @if(isset($sessionList))
                             @forelse($sessionList as $session)
-                                <li class="list-group-item py-3">
+                                <li class="list-group-item py-3 session-item">
                                     <div class="d-flex justify-content-between align-items-center mb-2">
                                         <div>
                                             <span class="badge bg-gradient-dark me-1">Sesi {{ $session->urutan }}</span>

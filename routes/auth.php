@@ -23,6 +23,10 @@ Route::middleware('guest')->group(function () {
 
     Route::post('login', [AuthenticatedSessionController::class, 'store']);
 
+    Route::post('login/check-email', [AuthenticatedSessionController::class, 'checkEmail'])
+        ->middleware('throttle:30,1')
+        ->name('login.check-email');
+
     Route::get('auth/google/redirect', [GoogleAuthController::class, 'redirect'])
         ->name('google.redirect');
 

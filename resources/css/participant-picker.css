@@ -1,0 +1,27 @@
+.participant-picker {
+    @apply relative;
+}
+
+.participant-picker__panel {
+    @apply absolute inset-x-0 top-full z-50 mt-1.5 max-h-64 overflow-y-auto overscroll-contain rounded-xl border border-solid border-slate-200 bg-white p-1.5 shadow-lg;
+}
+
+.participant-picker__option {
+    @apply flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm text-slate-800 hover:bg-orange-50;
+}
+
+.participant-picker__option[aria-selected="true"] {
+    @apply bg-orange-50;
+}
+
+.participant-picker__initial {
+    @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-orange-100 font-semibold text-orange-800;
+}
+
+.participant-picker__name {
+    @apply min-w-0 break-words font-semibold;
+}
+
+.participant-picker__id {
+    @apply ml-auto shrink-0 text-xs text-slate-500;
+}

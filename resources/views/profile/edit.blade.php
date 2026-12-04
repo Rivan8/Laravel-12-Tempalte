@@ -3,11 +3,11 @@
 @section('title', 'Profil Member & Pencapaian')
 
 @section('content')
-<div class="container-fluid py-4">
-    <div class="row">
+<div class="container-fluid py-4 profile-page">
+    <div class="row profile-page-layout">
         <!-- Kolom Kiri: Papan Rapor Rohani -->
-        <div class="col-lg-5 mb-lg-0 mb-4">
-            <div class="card card-profile shadow-sm border-0 mb-4">
+        <div class="col-lg-5 mb-lg-0 mb-4 profile-summary-column">
+            <div class="card card-profile shadow-sm border-0 mb-4 profile-summary-card">
                 <div class="card-header text-center border-0 pt-4 pt-lg-5 pb-4 pb-lg-3 bg-gradient-dark rounded-top">
                     <!-- Avatar Kosong Premium -->
                     <div class="avatar avatar-xl bg-white rounded-circle shadow-sm border border-4 border-white mb-3 mt-n5"
@@ -89,7 +89,7 @@
         </div>
 
         <!-- Kolom Kanan: Pengaturan Akun Bootstrap -->
-        <div class="col-lg-7">
+        <div class="col-lg-7 profile-settings-column">
 
             @if(session('status') === 'profile-updated')
             <div class="alert alert-success alert-dismissible fade show text-white shadow-sm" role="alert">
@@ -109,7 +109,7 @@
             </div>
             @endif
 
-            <div class="card shadow-sm border-0 mb-4">
+            <div class="card shadow-sm border-0 mb-4 profile-form-card">
                 <div class="card-header pb-0 border-bottom bg-transparent">
                     <h6 class="mb-3 text-dark">Informasi Dasar Akun</h6>
                 </div>
@@ -151,7 +151,7 @@
             </div>
 
             <!-- Bagian Ubah Kata Sandi -->
-            <div class="card shadow-sm border-0">
+            <div class="card shadow-sm border-0 profile-form-card">
                 <div class="card-header pb-0 border-bottom bg-transparent">
                     <h6 class="mb-1 text-dark">Ganti Kata Sandi Keamanan</h6>
                     <p class="text-xs text-secondary mb-3">Pastikan akun Anda menggunakan kombinasi sandi acak yang

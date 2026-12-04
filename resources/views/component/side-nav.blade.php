@@ -70,9 +70,12 @@
 </div>
 @push('scripts')
   <script>
-    var ctx = document.getElementById("chart-bars").getContext("2d");
+    var chartBars = document.getElementById("chart-bars");
 
-    new Chart(ctx, {
+    if (chartBars && typeof Chart !== 'undefined') {
+      var ctx = chartBars.getContext("2d");
+
+      new Chart(ctx, {
       type: "bar",
       data: {
         labels: ["Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -134,12 +137,16 @@
           },
         },
       },
-    });
+      });
+    }
 
 
-    var ctx2 = document.getElementById("chart-line").getContext("2d");
+    var chartLine = document.getElementById("chart-line");
 
-    var gradientStroke1 = ctx2.createLinearGradient(0, 230, 0, 50);
+    if (chartLine && typeof Chart !== 'undefined') {
+      var ctx2 = chartLine.getContext("2d");
+
+      var gradientStroke1 = ctx2.createLinearGradient(0, 230, 0, 50);
 
     gradientStroke1.addColorStop(1, 'rgba(203,12,159,0.2)');
     gradientStroke1.addColorStop(0.2, 'rgba(72,72,176,0.0)');
@@ -151,7 +158,7 @@
     gradientStroke2.addColorStop(0.2, 'rgba(72,72,176,0.0)');
     gradientStroke2.addColorStop(0, 'rgba(20,23,39,0)'); //purple colors
 
-    new Chart(ctx2, {
+      new Chart(ctx2, {
       type: "line",
       data: {
         labels: ["Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -237,6 +244,7 @@
           },
         },
       },
-    });
+        });
+    }
   </script>
 @endpush

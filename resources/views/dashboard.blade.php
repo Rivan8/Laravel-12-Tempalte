@@ -173,11 +173,11 @@ setTimeout(function() {
 </script>
 @endif
 
-<div class="container-fluid py-4">
+<div class="container-fluid py-4 dashboard-page">
     <!-- Hero / Welcome -->
-    <div class="row mb-4">
+    <div class="row mb-4 dashboard-hero-row">
         <div class="col-lg-12">
-            <div class="card bg-gradient-primary shadow-lg">
+            <div class="card bg-gradient-primary shadow-lg dashboard-hero">
                 <div class="card-body p-5 position-relative overflow-hidden">
                     <img src="{{ asset('img/shapes/waves-white.svg') }}" alt="pattern-lines" class="position-absolute top-0 start-0 w-100 opacity-6">
                     <div class="row position-relative z-index-1">
@@ -204,12 +204,12 @@ setTimeout(function() {
     </div>
 
     <!-- Stats -->
-    <div class="row mb-4">
-        <div class="col-xl-4 col-sm-6 mb-xl-0 mb-4">
-            <div class="card">
+    <div class="row mb-4 dashboard-stats-row">
+        <div class="col-xl-4 col-sm-6 mb-xl-0 mb-4 dashboard-stat-column">
+            <div class="card dashboard-stat-card">
                 <div class="card-body p-3">
                     <div class="row">
-                        <div class="col-8">
+                        <div class="col-12">
                             <div class="numbers">
                                 <p class="text-sm mb-0 text-capitalize font-weight-bold">Total Kelas</p>
                                 <h5 class="font-weight-bolder mb-0">
@@ -217,20 +217,15 @@ setTimeout(function() {
                                 </h5>
                             </div>
                         </div>
-                        <div class="col-4 text-end">
-                            <div class="icon icon-shape bg-gradient-primary shadow text-center border-radius-md">
-                                <i class="fas fa-books text-lg opacity-10" aria-hidden="true"></i>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="col-xl-4 col-sm-6 mb-xl-0 mb-4">
-            <div class="card">
+        <div class="col-xl-4 col-sm-6 mb-xl-0 mb-4 dashboard-stat-column">
+            <div class="card dashboard-stat-card">
                 <div class="card-body p-3">
                     <div class="row">
-                        <div class="col-8">
+                        <div class="col-12">
                             <div class="numbers">
                                 <p class="text-sm mb-0 text-capitalize font-weight-bold">Kelas Selesai</p>
                                 <h5 class="font-weight-bolder text-success mb-0">
@@ -238,30 +233,20 @@ setTimeout(function() {
                                 </h5>
                             </div>
                         </div>
-                        <div class="col-4 text-end">
-                            <div class="icon icon-shape bg-gradient-success shadow text-center border-radius-md">
-                                <i class="fas fa-check text-lg opacity-10" aria-hidden="true"></i>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="col-xl-4 col-sm-6 mb-xl-0 mb-4">
-            <div class="card">
+        <div class="col-xl-4 col-sm-6 mb-xl-0 mb-4 dashboard-stat-column">
+            <div class="card dashboard-stat-card">
                 <div class="card-body p-3">
                     <div class="row">
-                        <div class="col-8">
+                        <div class="col-12">
                             <div class="numbers">
                                 <p class="text-sm mb-0 text-capitalize font-weight-bold">Kelas Aktif / Pending</p>
                                 <h5 class="font-weight-bolder text-warning mb-0">
                                     {{ $myClasses->whereIn('pivot.status', ['in_progress', 'requested'])->count() }}
                                 </h5>
-                            </div>
-                        </div>
-                        <div class="col-4 text-end">
-                            <div class="icon icon-shape bg-gradient-warning shadow text-center border-radius-md">
-                                <i class="fas fa-clock text-lg opacity-10" aria-hidden="true"></i>
                             </div>
                         </div>
                     </div>
@@ -273,7 +258,7 @@ setTimeout(function() {
     <!-- My Classes -->
     <div class="row">
         <div class="col-12">
-            <div class="card mb-4">
+            <div class="card mb-4 dashboard-classes-card">
                 <div class="card-header pb-0 p-3">
                     <h6 class="mb-1">Kelas Saya</h6>
                     <p class="text-sm">Lanjutkan sesi pembelajaran Anda.</p>
@@ -293,11 +278,11 @@ setTimeout(function() {
                             </div>
                         </div>
                     @else
-                        <div class="row">
+                        <div class="row dashboard-classes-grid">
                             @foreach($myClasses as $kelas)
-                                <div class="col-xl-3 col-md-6 mb-xl-0 mb-4">
-                                    <div class="card card-blog card-plain">
-                                        <div class="position-relative" style="height: 180px; overflow: hidden;">
+                                <div class="col-xl-3 col-md-6 mb-xl-0 mb-4 dashboard-class-column">
+                                    <div class="card card-blog card-plain dashboard-class-card">
+                                        <div class="position-relative dashboard-class-image" style="height: 180px; overflow: hidden;">
                                             <a class="d-block shadow-xl border-radius-xl h-100">
                                                 @if($kelas->gambar)
                                                     <img src="{{ asset($kelas->gambar) }}" alt="{{ $kelas->nama_kelas }}" class="img-fluid shadow border-radius-xl" style="width: 100%; height: 100%; object-fit: cover;">
@@ -314,11 +299,8 @@ setTimeout(function() {
                                                     {{ $kelas->nama_kelas }}
                                                 </h5>
                                             </a>
-                                            <p class="mb-4 text-sm text-secondary" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
-                                                {{ $kelas->deskripsi }}
-                                            </p>
                                             <!-- Bar Progress Terintegrasi Database -->
-                                            @php 
+                                            @php
                                                 $progressDashboard = $user->classProgress($kelas->id);
                                                 $barColor = $progressDashboard == 100 ? 'bg-gradient-success' : 'bg-gradient-primary';
                                             @endphp

@@ -52,7 +52,7 @@
         </div>
 
         {{-- Email --}}
-        <div>
+        <div x-data="loginEmail" data-check-url="{{ route('login.check-email', absolute: false) }}" x-init="$nextTick(() => update())">
             <label for="email" style="display: block; font-size: 0.8rem; font-weight: 600; color: #374151; margin-bottom: 6px;">
                 Alamat Email
             </label>
@@ -63,18 +63,17 @@
                 <input
                     id="email" type="email" name="email"
                     value="{{ old('email') }}" required autofocus autocomplete="username"
-                    placeholder="nama@email.com"
-                    style="
-                        width: 100%; padding: 11px 14px 11px 40px;
-                        border: 1.5px solid #e2e8f0; border-radius: 12px;
-                        font-size: 0.88rem; color: #1e293b; background: #f8fafc;
-                        outline: none; transition: all 0.2s;
-                        font-family: 'Inter', sans-serif;
-                    "
-                    onfocus="this.style.borderColor='#ea580c'; this.style.background='#fff'; this.style.boxShadow='0 0 0 3px rgba(234,88,12,0.12)'"
-                    onblur="this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc'; this.style.boxShadow='none'"
+                    placeholder="nama@email.com" maxlength="255"
+                    x-ref="email" x-on:input="update()" aria-describedby="login-email-status"
+                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-10 py-[11px] text-sm text-slate-800 focus:border-orange-600 focus:bg-white focus:ring-orange-200"
                 >
+                <span hidden x-bind:hidden="found === null" aria-hidden="true"
+                    class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 font-bold"
+                    x-bind:class="found ? 'text-emerald-600' : 'text-red-600'"
+                    x-text="found ? '✔' : '×'"></span>
             </div>
+            <p id="login-email-status" role="status" class="mt-1 text-xs empty:hidden"
+                x-bind:class="found === false ? 'text-red-600' : 'text-slate-600'" x-text="message"></p>
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
